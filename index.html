@@ -349,6 +349,25 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
 .tw3 .gauge{display:block;margin:4px auto 0;width:100%;max-width:240px}
 .tw3 .gn{display:flex;justify-content:space-around;margin-top:-8px}.tw3 .gn b{display:block;font:800 26px Archivo,sans-serif}.tw3 .gn span{font:600 11px Inter;color:#aab0e8}
 </style>
+<style>
+.cyx{border-radius:26px;padding:clamp(14px,2.4vw,24px);background:radial-gradient(ellipse at 50% 40%,#2a1408,#0d0704 70%);color:#f6ece2;border:1px solid rgba(255,150,80,.25);transition:background 1s}
+.cyx.fix{background:radial-gradient(ellipse at 50% 40%,#0f3320,#04110a 70%);border-color:rgba(120,230,140,.3)}
+.cyx h3{color:#fff;margin:4px 0;font:800 clamp(22px,3vw,30px) Archivo,sans-serif}
+.cyx>p{color:#d9c4b2;margin:0 0 10px;max-width:640px}
+.cyx svg{display:block;width:100%;height:auto;max-height:640px}
+.cyx .nd{cursor:pointer}.cyx .nd circle{fill:#1d0f08;stroke:#7a4a2c;stroke-width:2.5;transition:all .5s}
+.cyx .nd text.e{font-size:30px;text-anchor:middle}.cyx .nd text.l{font:700 14px Inter,sans-serif;fill:#e9d6c6;text-anchor:middle}
+.cyx .nd.on circle{fill:#ff6a2b;stroke:#ffd166;stroke-width:4;filter:drop-shadow(0 0 16px #ff6a2b)}
+.cyx .nd.done circle{stroke:#ff8a4a}
+.cyx.fix .nd circle{fill:#0c2415;stroke:#2f7d4a}.cyx.fix .nd.on circle{fill:#2fb35a;stroke:#d8ffb0;filter:drop-shadow(0 0 16px #5fe08a)}.cyx.fix .nd.done circle{stroke:#6fdc8f}
+.cyx .ar{fill:none;stroke:#5a3a25;stroke-width:3;transition:stroke .5s}.cyx .ar.on{stroke:#ff8a4a;stroke-dasharray:8 8;animation:flow 1s linear infinite}
+.cyx.fix .ar{stroke:#245a38}.cyx.fix .ar.on{stroke:#7fe09a}
+.cyx .mid text{text-anchor:middle}.cyx .cap{margin-top:10px;border-radius:18px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);min-height:104px}
+.cyx .cap .k{font:800 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:#ffb37a}.cyx.fix .cap .k{color:#9be7a8}
+.cyx .cap b{display:block;font:800 clamp(20px,2.6vw,26px) Archivo,sans-serif;color:#fff;margin:2px 0 4px}.cyx .cap span{color:#e6d6c8;font-size:15px}
+@media(max-width:700px){.cyx .nd text.l{font-size:21px}.cyx .nd text.e{font-size:34px}.cyx>p,.cyx .cap span{font-size:15px}}.cyx .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cyx .ctl button{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 14px Inter;cursor:pointer}
+.cyx .ctl button.go{background:linear-gradient(135deg,#ffd166,#2fb35a);color:#06210f;border:0}
+</style>
 <header class="top"><div class="wrap"><strong>Ghana <i>Heat</i> Lab</strong><nav class="tabbar" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-t="overview">Overview</button><button type="button" role="tab" id="t-world" aria-controls="p-world" aria-selected="false" data-t="world">1 · The world</button><button type="button" role="tab" id="t-ghana" aria-controls="p-ghana" aria-selected="false" data-t="ghana">2 · Ghana's story</button><button type="button" role="tab" id="t-impact" aria-controls="p-impact" aria-selected="false" data-t="impact">3 · The impact</button><button type="button" role="tab" id="t-adapt" aria-controls="p-adapt" aria-selected="false" data-t="adapt">4 · Adapting</button><button type="button" role="tab" id="t-policy" aria-controls="p-policy" aria-selected="false" data-t="policy">5 · Policy & investment</button><button type="button" role="tab" id="t-end" aria-controls="p-end" aria-selected="false" data-t="end">The bottom line</button><button type="button" role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" data-t="ask">✨ Ask the Lab</button></nav></div></header>
 
 <section id="p-overview" data-p="overview" role="tabpanel" style="padding:0"><div class="wrap poster">
@@ -383,6 +402,7 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
  <button type="button" data-go="policy:howsolar" style="background:linear-gradient(160deg,#4aa3df,#14305e)"><span class="e">🔌</span><div><b>How solar works</b><span>From sunlight to your fan</span></div></button>
  <button type="button" data-go="policy:farm" style="background:linear-gradient(160deg,#8bc34a,#2f7d32)"><span class="e">🌱</span><div><b>Farm ecosystem</b><span>Trap the sun, use the heat</span></div></button>
  <button type="button" data-go="impact:towers" style="background:radial-gradient(ellipse at 50% 0%,#2a2a7a,#060818)"><span class="e">🏙️</span><div><b>Heat towers</b><span>Hot days and warm nights, city by city</span></div></button>
+ <button type="button" data-go="ghana:cycle" style="background:radial-gradient(ellipse at 50% 40%,#7a2e0c,#0d0704)"><span class="e">🔄</span><div><b>The heat trap</b><span>How galamsey, rivers, ACs and dumsor connect</span></div></button>
  <button type="button" data-go="policy:grid3d" style="background:radial-gradient(ellipse at 50% 100%,#1b4f9a,#01040b)"><span class="e">🌐</span><div><b>Ghana in 3D</b><span>Watch the grid light up</span></div></button>
  <button type="button" data-go="policy:dumsor" style="background:radial-gradient(ellipse at 50% 0%,#0a2a55,#01040b)"><span class="e">💡</span><div><b>End dumsor</b><span>Can solar keep the lights on?</span></div></button>
  <button type="button" data-go="ghana:restore" style="background:linear-gradient(90deg,#7a3a12 50%,#1f6f2f 50%)"><span class="e">🌳</span><div><b>Restore vs lose</b><span>Two futures for our forests</span></div></button>
@@ -436,7 +456,7 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
 <div class="chapter">Chapter 2 · Ghana's story</div>
 <h2>Ghana is adding its own heat</h2>
 <p class="lede">Global warming sets the baseline. Here, we are making it worse: cutting forests, digging up rivers for gold, burning plastic and driving more old cars. Each one leaves a mark in the data.</p>
-<div class="subtabs" role="tablist"><button type="button" role="tab" data-s="forest" aria-selected="true">Deforestation</button><button type="button" role="tab" data-s="restore" aria-selected="false">🌳 Restore vs lose</button><button type="button" role="tab" data-s="galamsey" aria-selected="false">Galamsey</button><button type="button" role="tab" data-s="plastic" aria-selected="false">Plastic</button><button type="button" role="tab" data-s="transport" aria-selected="false">Cars & fuel</button></div>
+<div class="subtabs" role="tablist"><button type="button" role="tab" data-s="forest" aria-selected="true">Deforestation</button><button type="button" role="tab" data-s="cycle" aria-selected="false">🔄 How it connects</button><button type="button" role="tab" data-s="restore" aria-selected="false">🌳 Restore vs lose</button><button type="button" role="tab" data-s="galamsey" aria-selected="false">Galamsey</button><button type="button" role="tab" data-s="plastic" aria-selected="false">Plastic</button><button type="button" role="tab" data-s="transport" aria-selected="false">Cars & fuel</button></div>
 <div class="sub on" data-s="forest" data-d="ghana"><div class="gd for"><span class="live" style="color:#b6e36b">Every single day</span><h3>Ghana loses about 280 football pitches of trees a day</h3><p class="s">1.75 million hectares of tree cover lost in 2001–2024 is about 200 hectares a day. Each square below is one pitch; watch a day's loss.</p>
 <div class="pitches" id="pitches" role="img" aria-label="280 squares turning from green to brown, one football pitch of trees each"></div>
 <div class="gd-k"><div><b style="color:#b6e36b">1.75 Mha</b><span>Tree cover lost, 2001–2024 (Global Forest Watch)</span></div><div><b style="color:#ffd166">≈200 ha</b><span>Lost per day on average</span></div><div><b style="color:#ff9f6b">2×</b><span>Yearly loss since 2013 vs 2001–2012</span></div></div>
@@ -449,6 +469,11 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
  </div>
 </div>
 <div class="card" style="margin-top:16px"> <h3>Trees lost each year (hectares)</h3><div class="chart sm"><canvas id="forestC"></canvas></div><p class="src">Global Forest Watch / University of Maryland via Our World in Data. Tree cover loss, 2001–2024: 1.75 million hectares. Yearly losses since 2013 are about double the 2001–2012 average.</p></div></div>
+<div class="sub" data-s="cycle" data-d="cyc"><div class="cyx" id="cyx"><span class="live" style="color:#ffb37a">How it all connects</span><h3>Ghana's heat trap: one problem feeds the next</h3><p>Galamsey, trees, rivers, ACs and dumsor are not separate stories. Watch the loop, or tap a step.</p>
+<svg viewBox="0 0 900 600" role="img" aria-label="A loop of eight linked steps: galamsey, trees cut, hotter land, muddy rivers, less clean water, more ACs, grid strained, dumsor, and back to the start."><path class="ar" data-i="0" d="M500 89 L628 125" marker-end="url(#cyA)"/><path class="ar" data-i="1" d="M710 185 L750 250" marker-end="url(#cyA)"/><path class="ar" data-i="2" d="M753 344 L713 410" marker-end="url(#cyA)"/><path class="ar" data-i="3" d="M633 473 L506 509" marker-end="url(#cyA)"/><path class="ar" data-i="4" d="M400 511 L272 475" marker-end="url(#cyA)"/><path class="ar" data-i="5" d="M190 415 L150 350" marker-end="url(#cyA)"/><path class="ar" data-i="6" d="M147 256 L187 190" marker-end="url(#cyA)"/><path class="ar" data-i="7" d="M267 127 L394 91" marker-end="url(#cyA)"/><defs><marker id="cyA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><g class="nd" data-i="0" tabindex="0" role="button" aria-label="Galamsey"><circle cx="450" cy="75" r="46"/><text class="e" x="450" y="85">⛏️</text><text class="l" x="450" y="143" id="cyL0">Galamsey</text></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="Trees cut"><circle cx="683" cy="141" r="46"/><text class="e" x="683" y="151">🪓</text><text class="l" x="683" y="209" id="cyL1">Trees cut</text></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="Hotter land"><circle cx="780" cy="300" r="46"/><text class="e" x="780" y="310">🌡️</text><text class="l" x="780" y="368" id="cyL2">Hotter land</text></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="Muddy rivers"><circle cx="683" cy="459" r="46"/><text class="e" x="683" y="469">🟤</text><text class="l" x="683" y="527" id="cyL3">Muddy rivers</text></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="Less clean water"><circle cx="450" cy="525" r="46"/><text class="e" x="450" y="535">🚱</text><text class="l" x="450" y="593" id="cyL4">Less clean water</text></g><g class="nd" data-i="5" tabindex="0" role="button" aria-label="More ACs"><circle cx="217" cy="459" r="46"/><text class="e" x="217" y="469">❄️</text><text class="l" x="217" y="527" id="cyL5">More ACs</text></g><g class="nd" data-i="6" tabindex="0" role="button" aria-label="Grid strained"><circle cx="120" cy="300" r="46"/><text class="e" x="120" y="310">⚡</text><text class="l" x="120" y="368" id="cyL6">Grid strained</text></g><g class="nd" data-i="7" tabindex="0" role="button" aria-label="Dumsor"><circle cx="217" cy="141" r="46"/><text class="e" x="217" y="151">🌑</text><text class="l" x="217" y="209" id="cyL7">Dumsor</text></g><g class="mid"><text id="cyM1" x="450" y="286" style="font:800 34px Archivo,sans-serif;fill:#ff8a4a">The heat trap</text><text id="cyM2" x="450" y="318" style="font:600 15px Inter,sans-serif;fill:#d9c4b2">each step feeds the next</text></g></svg>
+<div class="cap" aria-live="polite"><div class="k" id="cyK"></div><b id="cyT"></b><span id="cyD"></span></div>
+<div class="ctl"><button type="button" id="cyPlay">⏸ Pause</button><button type="button" class="go" id="cyFix">☀️ Break the cycle</button></div>
+<p class="src" style="color:#b59c88;margin-bottom:0">Figures are the ones used elsewhere on this site (Forestry Commission, Ghana Water, UN Comtrade, GSA/SEforALL, Energy Commission). The loop is a simplified picture: hydropower falls mainly in dry years, and galamsey's proven damage is to drinking-water plants.</p></div></div>
 <div class="sub" data-s="restore" data-d="rv"><div class="rv2" id="rv2"><span class="live" style="color:#b6e36b">Drag to compare</span><h3>Keep cutting, or restore?</h3><p style="color:#b9c9bb;margin:0 0 12px">The same piece of Ghana, two futures. Drag the handle.</p>
 <style>.smk{animation:smk 4s ease-in infinite}@keyframes smk{from{transform:translateY(0);opacity:.6}to{transform:translateY(-60px);opacity:0}}.rvflow{animation:flow 1.4s linear infinite}</style>
 <div class="cmp" id="cmp" role="slider" aria-label="Compare a degraded and a restored landscape" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
@@ -1734,7 +1759,42 @@ const HTW=(function(){const GJ={"type":"FeatureCollection","features":[{"type":"
   if(!RM&&era===0){let a=0;const sw=()=>{a+=.012;era=Math.min(1,a);$('twR').value=era;ui();if(a<1)setTimeout(sw,30);};setTimeout(sw,1400);}}
  return{start};})();
 
-const SUBD={htw:()=>HTW.start(),g3:()=>G3.start(),rv:()=>RVp.start(),hg:()=>HGp.start(),sx:()=>SXp.start(),fe:()=>FEp.start(),gal:()=>GS.gal(),pla:()=>GS.pla(),gforest:()=>GS.forest(),adCool:()=>AD.cool(),adSolar:()=>AD.solar(),adEv:()=>AD.ev(),ol:()=>OL.start(),pj:()=>PJ.start(),cc:()=>CC.start(),twin:()=>TW.start(),cities:drawCity,elnino:drawEnso,history:drawOni,power:drawPower,ghana:()=>{drawGhana();GS.forest();},solar:drawSun,adapt:drawSun,usac:drawUs,mix:drawMix};
+
+/* ================= HEAT TRAP CYCLE ================= */
+const CYC=(function(){let i=-1,fix=false,play=true,tm=null,built=false;
+ const BAD=[['Galamsey','To reach the gold, miners clear the forest','8,924 hectares of forest reserves were degraded by the end of 2024.'],
+  ['Trees cut','The shade and the moisture go','Trees cool the land around them. Ghana loses about 280 football pitches of tree cover a day.'],
+  ['Hotter land','Bare land heats up','Cleared tropical land warms far more than replanting can cool it back.'],
+  ['Muddy rivers','No roots to hold the soil, and mining churns the riverbeds','At Kyebi the river carried about 300,000 times more mud than the water plant was built to treat.'],
+  ['Less clean water','Water plants shut, taps run dry','Less water to drink, cook and bath, exactly when the heat makes us need it most. Our dams also depend on healthy rivers and rain.'],
+  ['More ACs','When it is hot and incomes rise, people buy comfort','AC imports jumped 44% in 2024. Inverter ACs cost more, so most people buy the cheapest: 85% in use have the lowest rating.'],
+  ['Grid strained','Every fan and AC comes on at once','Fans and ACs add 300 to 400 MW on the hottest evenings. Two-thirds of our power comes from burning gas and oil, which adds more heat-trapping gas.'],
+  ['Dumsor','The lights go off','No fan, no AC, no pump for water. The heat wins, the pressure to dig and cut continues, and the loop starts again.']];
+ const GOOD=[['Protect forests','Stop galamsey in forest reserves','Protecting a standing forest cools far more than planting a new one.'],
+  ['Trees stay','Shade and moisture stay','Shade trees cool towns and help cocoa cope with heat.'],
+  ['Cooler land','The land holds its cool','Green cover keeps surface temperatures down.'],
+  ['Clear rivers','Roots hold the soil','Rivers run clearer, so water plants keep working.'],
+  ['Clean water','Taps keep running','Water to drink, cook and bath through the hot months.'],
+  ['Efficient ACs','Same comfort, a third less power','An inverter AC uses about 35% less electricity. Standards and financing make it the easy choice.'],
+  ['Solar + batteries','Power made on our own roofs','The sun is strongest when cooling demand is highest. Batteries carry it into the night.'],
+  ['Lights on','The cycle is broken','Homes with solar and batteries stay lit through an outage, and the grid breathes.']];
+ const E_BAD=['⛏️','🪓','🌡️','🟤','🚱','❄️','⚡','🌑'],E_GOOD=['🛡️','🌳','🍃','💧','🚰','❄️','☀️','💡'];
+ function show(k){i=k;const S=fix?GOOD:BAD;document.querySelectorAll('#cyx .nd').forEach((n,j)=>{n.classList.toggle('on',j===k);n.classList.toggle('done',j<k)});
+  document.querySelectorAll('#cyx .ar').forEach((a,j)=>a.classList.toggle('on',j===k));
+  $('cyK').textContent=`Step ${k+1} of 8 · ${S[k][0]}`;$('cyT').textContent=S[k][1];$('cyD').textContent=S[k][2];}
+ function labels(){const S=fix?GOOD:BAD,E=fix?E_GOOD:E_BAD;S.forEach((s,j)=>{$('cyL'+j).textContent=s[0];document.querySelector(`#cyx .nd[data-i="${j}"] text.e`).textContent=E[j];});
+  $('cyx').classList.toggle('fix',fix);$('cyM1').textContent=fix?'The way out':'The heat trap';$('cyM1').style.fill=fix?'#7fe09a':'#ff8a4a';$('cyM2').textContent=fix?'each fix supports the next':'each step feeds the next';
+  $('cyFix').textContent=fix?'🔥 Show the trap again':'☀️ Break the cycle';}
+ function tick(){show((i+1)%8);}
+ function run(){clearInterval(tm);if(play)tm=setInterval(()=>{if(!$('cyx').offsetParent){clearInterval(tm);tm=null;return;}tick();},RM?6000:4200);$('cyPlay').textContent=play?'⏸ Pause':'▶ Play';}
+ function start(){if(!built){built=true;
+   document.querySelectorAll('#cyx .nd').forEach(n=>{const f=()=>{play=false;run();show(+n.dataset.i)};n.addEventListener('click',f);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+   $('cyPlay').addEventListener('click',()=>{play=!play;run()});
+   $('cyFix').addEventListener('click',()=>{fix=!fix;labels();play=true;show(0);run()});}
+  labels();show(0);run();}
+ return{start,show:(k)=>{play=false;run();show(k)},fix:(v)=>{fix=v;labels();show(0)}};})();window.CYC=CYC;
+
+const SUBD={cyc:()=>CYC.start(),htw:()=>HTW.start(),g3:()=>G3.start(),rv:()=>RVp.start(),hg:()=>HGp.start(),sx:()=>SXp.start(),fe:()=>FEp.start(),gal:()=>GS.gal(),pla:()=>GS.pla(),gforest:()=>GS.forest(),adCool:()=>AD.cool(),adSolar:()=>AD.solar(),adEv:()=>AD.ev(),ol:()=>OL.start(),pj:()=>PJ.start(),cc:()=>CC.start(),twin:()=>TW.start(),cities:drawCity,elnino:drawEnso,history:drawOni,power:drawPower,ghana:()=>{drawGhana();GS.forest();},solar:drawSun,adapt:drawSun,usac:drawUs,mix:drawMix};
 function drawSubs(p){p.querySelectorAll('.sub.on').forEach(x=>{const f=SUBD[x.dataset.d];try{f&&window.Chart&&f();}catch(e){}});}
 document.addEventListener('click',e=>{const b=e.target.closest('.subtabs button');if(!b)return;const bar=b.parentElement,box=bar.parentElement;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));box.querySelectorAll(':scope > .sub').forEach(x=>x.classList.toggle('on',x.dataset.s===b.dataset.s));const on=box.querySelector(':scope > .sub.on');on.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));on.querySelectorAll('#cal').forEach(x=>x.classList.add('in'));const f=SUBD[on.dataset.d];try{f&&f();}catch(err){}});
 function openSub(k,s){const p=document.querySelector(`section[data-p="${k}"]`);const b=p&&p.querySelector(`.subtabs button[data-s="${s}"]`);if(b)b.click();}
