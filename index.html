@@ -76,7 +76,7 @@ header.top .wrap{flex-wrap:wrap;gap:6px 18px;padding-top:6px;padding-bottom:6px}
 .poster h1{font-size:clamp(36px,6vw,64px);max-width:16ch}.poster h1 em{font-style:normal;color:var(--red)}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
 @media(max-width:860px){.ph{grid-template-columns:1fr}}
-.globe{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}.globe canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.globe{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto;filter:drop-shadow(0 20px 40px rgba(180,60,10,.35))}.globe canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .gbtn{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .big{font:800 clamp(56px,9vw,96px)/.95 Archivo,sans-serif;color:var(--red)}
 .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,#2c7bb6,#abd9e9,#ffffbf,#fdae61,#d7191c);margin:8px 0 4px}
@@ -382,8 +382,8 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>cooler</span><span>normal</span><span>hotter</span></div>
   </div>
   <div>
-   <div class="globe"><canvas id="globe" aria-label="Spinning globe. The El Niño area of the Pacific glows red; Ghana is marked in West Africa."></canvas></div>
-   <div class="gbtn tabs" id="gTabs"><button type="button" data-v="pac" aria-pressed="true">The Pacific</button><button type="button" data-v="gha" aria-pressed="false">Ghana</button></div>
+   <div class="globe"><canvas id="globe" aria-label="Spinning dark globe. A glowing band marks the El Niño warm zone in the Pacific; glowing points mark heatwave places named in this story; Ghana is highlighted in West Africa."></canvas></div>
+   <div class="gbtn tabs" id="gTabs"><button type="button" data-v="pac" aria-pressed="true">The Pacific</button><button type="button" data-v="hw" aria-pressed="false">Heatwaves</button><button type="button" data-v="gha" aria-pressed="false">Ghana</button></div><p class="mute" style="font-size:12px;text-align:center;margin:8px auto 0;max-width:460px">The glow marks the El Niño warm zone in the Pacific and heatwave places named in this story. An illustration, not a live temperature map.</p>
   </div>
  </div>
  <div class="grid g3" style="margin-top:26px">
@@ -986,26 +986,43 @@ $('stripes').innerHTML=D.stripes.map(s=>`<i style="background:${heat(s[1])}" tit
 const cv=$('globe'),ctx=cv.getContext('2d');const land=topojson.feature(WORLD,WORLD.objects.countries);const gha=land.features.find(f=>f.properties.name==='Ghana');
 const nino={type:'Feature',geometry:{type:'Polygon',coordinates:[[[-170,-5],[-120,-5],[-120,5],[-170,5],[-170,-5]].map(([x,y])=>[x,y]).reverse()]}};
 const proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
-let rot=[150,-5],target=null,drag=null,auto=true,size=0;
+let rot=[150,-5],target=null,drag=null,auto=true,size=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;size=r.width;cv.width=r.width*dpr;cv.height=r.width*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);proj.translate([size/2,size/2]).scale(size/2-8);}
-function draw(){proj.rotate(rot);ctx.clearRect(0,0,size,size);
- const g=ctx.createRadialGradient(size*.42,size*.38,size*.05,size/2,size/2,size/2);g.addColorStop(0,'#fde3c8');g.addColorStop(.7,'#f4a582');g.addColorStop(1,'#d6604d');
+const HOT=[[-87.6,41.9,'Chicago'],[10,47,'Europe'],[-1.5,52.5,'UK'],[78,25,'India'],[68,28,'Pakistan'],[-112,34,'US Southwest']];
+let gt=0;
+function vis(p,lim){return d3.geoDistance(p,[-rot[0],-rot[1]])<(lim||1.5);}
+function blob(p,r,stops){const c=proj(p);const rg=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],r);stops.forEach(s=>rg.addColorStop(s[0],s[1]));ctx.fillStyle=rg;ctx.beginPath();ctx.arc(c[0],c[1],r,0,7);ctx.fill();}
+function draw(){proj.rotate(rot);ctx.clearRect(0,0,size,size);gt+=reduce?0:.016;
+ // atmosphere
+ const at=ctx.createRadialGradient(size/2,size/2,size*.44,size/2,size/2,size*.5);at.addColorStop(0,'rgba(255,120,40,.0)');at.addColorStop(.75,'rgba(255,120,40,.28)');at.addColorStop(1,'rgba(255,120,40,0)');ctx.fillStyle=at;ctx.fillRect(0,0,size,size);
+ const g=ctx.createRadialGradient(size*.4,size*.34,size*.05,size/2,size/2,size/2);g.addColorStop(0,'#12305e');g.addColorStop(.6,'#081a3a');g.addColorStop(1,'#030814');
  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
- ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=.6;ctx.stroke();
- ctx.beginPath();path(land);ctx.fillStyle='rgba(255,247,238,.92)';ctx.fill();ctx.strokeStyle='rgba(160,90,70,.45)';ctx.lineWidth=.5;ctx.stroke();
- // El Nino glow
- const c=proj([-145,0]);if(d3.geoDistance([-145,0],[-rot[0],-rot[1]])<1.45){const rg=ctx.createRadialGradient(c[0],c[1],2,c[0],c[1],size*.22);rg.addColorStop(0,'rgba(140,0,10,.95)');rg.addColorStop(.45,'rgba(215,48,31,.7)');rg.addColorStop(1,'rgba(215,48,31,0)');ctx.save();ctx.beginPath();path({type:'Sphere'});ctx.clip();ctx.fillStyle=rg;ctx.beginPath();ctx.ellipse(c[0],c[1],size*.26,size*.09,0,0,7);ctx.fill();ctx.restore();
-  ctx.beginPath();path(nino);ctx.strokeStyle='#fff';ctx.setLineDash([4,3]);ctx.lineWidth=1.4;ctx.stroke();ctx.setLineDash([]);label(c[0],c[1]-size*.11,'El Niño zone +2.73°C');}
- ctx.beginPath();path(gha);ctx.fillStyle='#b2182b';ctx.fill();
- const gp=proj([-1.2,7.9]);if(d3.geoDistance([-1.2,7.9],[-rot[0],-rot[1]])<1.5){ctx.beginPath();ctx.arc(gp[0],gp[1],6,0,7);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();label(gp[0]+10,gp[1]-14,'Ghana');}
- ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(120,40,30,.35)';ctx.lineWidth=1;ctx.stroke();}
-function label(x,y,t){ctx.font='600 13px Inter, sans-serif';const w=ctx.measureText(t).width+14;ctx.fillStyle='rgba(29,23,22,.85)';ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,24,12);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);}
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ctx.beginPath();path(grat);ctx.strokeStyle='rgba(140,180,255,.13)';ctx.lineWidth=.6;ctx.stroke();
+ ctx.beginPath();path(land);ctx.fillStyle='#1c2430';ctx.fill();ctx.strokeStyle='rgba(120,220,140,.55)';ctx.lineWidth=.6;ctx.stroke();
+ ctx.save();ctx.beginPath();path({type:'Sphere'});ctx.clip();ctx.globalCompositeOperation='lighter';
+ // El Nino warm tongue: wavy band along the equatorial Pacific, strongest in the Nino 3.4 box
+ for(let lon=-82;lon>=-205;lon-=4){const k=Math.exp(-Math.pow((lon+145)/42,2));const lat=3.2*Math.sin(lon*.09+gt*1.6)*(.4+.6*k)+1.5*Math.sin(lon*.21-gt);const p=[lon,lat];if(!vis(p,1.52))continue;
+  const fl=.75+.25*Math.sin(lon*.3-gt*3);const r=size*(.035+.075*k)*fl;
+  blob(p,r*1.9,[[0,`rgba(200,40,60,${.06+.12*k})`],[1,'rgba(90,20,120,0)']]);
+  blob(p,r*1.15,[[0,`rgba(255,100,0,${.12+.24*k})`],[1,'rgba(255,80,0,0)']]);
+  if(k>.25)blob(p,r*.55,[[0,`rgba(255,210,60,${.3*k*fl})`],[1,'rgba(255,200,60,0)']]);}
+ // heatwave places named in this story
+ HOT.forEach((h,i)=>{const p=[h[0],h[1]];if(!vis(p,1.5))return;const pu=.7+.3*Math.sin(gt*2.4+i*1.3);
+  blob(p,size*.085*pu,[[0,'rgba(190,40,110,.30)'],[1,'rgba(120,20,120,0)']]);blob(p,size*.05*pu,[[0,'rgba(255,120,20,.55)'],[1,'rgba(255,80,0,0)']]);blob(p,size*.02,[[0,'rgba(255,240,170,.9)'],[1,'rgba(255,200,60,0)']]);});
+ // Ghana
+ if(vis([-1.2,7.9],1.5)){const pu=.7+.3*Math.sin(gt*2.4);blob([-1.2,7.9],size*.11*pu,[[0,'rgba(255,90,20,.5)'],[1,'rgba(255,60,0,0)']]);}
+ ctx.restore();
+ ctx.beginPath();path(gha);ctx.fillStyle='#ff6a2b';ctx.fill();ctx.strokeStyle='#ffd166';ctx.lineWidth=1;ctx.stroke();
+ if(vis([-145,0],1.3)){ctx.beginPath();path(nino);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.setLineDash([4,3]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);const c=proj([-145,0]);label(c[0],c[1]-size*.105,'El Niño zone +2.73°C');}
+ HOT.forEach(h=>{const p=[h[0],h[1]];if(!vis(p,1.15))return;const c=proj(p);label(c[0],c[1]-size*.045,h[2],1);});
+ if(vis([-1.2,7.9],1.4)){const gp=proj([-1.2,7.9]);ctx.beginPath();ctx.arc(gp[0],gp[1],size*.03*(1+.25*Math.sin(gt*2.4)),0,7);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;ctx.stroke();label(gp[0]+4,gp[1]+size*.06,'Ghana');}
+ ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(255,150,80,.6)';ctx.lineWidth=1.2;ctx.stroke();}
+function label(x,y,t,sm){ctx.font=(sm?'600 11px':'600 13px')+' Inter, sans-serif';const w=ctx.measureText(t).width+14;ctx.fillStyle=sm?'rgba(10,14,30,.7)':'rgba(10,14,30,.9)';ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,24,12);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);}
 function tick(){if(target){rot=[rot[0]+(target[0]-rot[0])*.08,rot[1]+(target[1]-rot[1])*.08];if(Math.abs(target[0]-rot[0])<.2){rot=target;target=null;}}else if(auto&&!drag&&!reduce){rot=[rot[0]+.12,rot[1]];}draw();requestAnimationFrame(tick);}
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rot[0],rot[1]];auto=false;cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{if(!drag)return;rot=[drag[2]+(e.clientX-drag[0])*.35,Math.max(-60,Math.min(60,drag[3]-(e.clientY-drag[1])*.35))];});
 cv.addEventListener('pointerup',()=>drag=null);
-$('gTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;[...$('gTabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));let t=b.dataset.v==='pac'?[145,0]:[1.2,-8];let d=((t[0]-rot[0])%360+540)%360-180;target=[rot[0]+d,t[1]];});
+$('gTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;[...$('gTabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));let t=b.dataset.v==='pac'?[145,0]:b.dataset.v==='hw'?[-60,-28]:[1.2,-8];let d=((t[0]-rot[0])%360+540)%360-180;target=[rot[0]+d,t[1]];});
 new ResizeObserver(()=>{resize();draw();}).observe(cv);resize();requestAnimationFrame(tick);
 }
 
