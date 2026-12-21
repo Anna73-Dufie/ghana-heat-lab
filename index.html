@@ -368,6 +368,19 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
 @media(max-width:700px){.cyx .nd text.l{font-size:21px}.cyx .nd text.e{font-size:34px}.cyx>p,.cyx .cap span{font-size:15px}}.cyx .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cyx .ctl button{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 14px Inter;cursor:pointer}
 .cyx .ctl button.go{background:linear-gradient(135deg,#ffd166,#2fb35a);color:#06210f;border:0}
 </style>
+<style>
+.lvx{margin-top:22px;border-radius:22px;padding:16px 18px;background:linear-gradient(135deg,#0d1b33,#16284a);color:#eaf2ff;border:1px solid rgba(120,170,255,.25)}
+.lvx .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lvx h3{margin:0;color:#fff;font:800 20px Archivo,sans-serif}.lvx .st{font:600 12px Inter;color:#9fc0ee}
+.lvx .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d3d;margin-right:6px;animation:lvp 1.4s infinite}
+@keyframes lvp{50%{opacity:.25}}
+.lvx .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:900px){.lvx .row{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.lvx .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lvx .c{border-radius:16px;padding:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.lvx .c .n{font:700 13px Inter;color:#cfe0fb}.lvx .c .t{font:800 34px/1.05 Archivo,sans-serif;color:#fff;margin:2px 0}.lvx .c .w{font-size:13px;color:#dbe7fb}.lvx .c .m{font-size:12px;color:#9fc0ee;margin-top:4px}
+.lvx .c.hot{background:linear-gradient(160deg,rgba(255,106,43,.4),rgba(255,106,43,.12));border-color:rgba(255,160,100,.6)}
+.lvx .src{color:#8fb0de;margin:10px 0 0;font-size:12px}.lvx .src a{color:#cfe0fb}
+</style>
 <header class="top"><div class="wrap"><strong>Ghana <i>Heat</i> Lab</strong><nav class="tabbar" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-t="overview">Overview</button><button type="button" role="tab" id="t-world" aria-controls="p-world" aria-selected="false" data-t="world">1 · The world</button><button type="button" role="tab" id="t-ghana" aria-controls="p-ghana" aria-selected="false" data-t="ghana">2 · Ghana's story</button><button type="button" role="tab" id="t-impact" aria-controls="p-impact" aria-selected="false" data-t="impact">3 · The impact</button><button type="button" role="tab" id="t-adapt" aria-controls="p-adapt" aria-selected="false" data-t="adapt">4 · Adapting</button><button type="button" role="tab" id="t-policy" aria-controls="p-policy" aria-selected="false" data-t="policy">5 · Policy & investment</button><button type="button" role="tab" id="t-end" aria-controls="p-end" aria-selected="false" data-t="end">The bottom line</button><button type="button" role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" data-t="ask">✨ Ask the Lab</button></nav></div></header>
 
 <section id="p-overview" data-p="overview" role="tabpanel" style="padding:0"><div class="wrap poster">
@@ -383,10 +396,13 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
   </div>
   <div>
    <div class="globe"><canvas id="globe" aria-label="Spinning dark globe. A glowing band marks the El Niño warm zone in the Pacific; glowing points mark heatwave places named in this story; Ghana is highlighted in West Africa."></canvas></div>
-   <div class="gbtn tabs" id="gTabs"><button type="button" data-v="pac" aria-pressed="true">The Pacific</button><button type="button" data-v="hw" aria-pressed="false">Heatwaves</button><button type="button" data-v="gha" aria-pressed="false">Ghana</button></div><p class="mute" style="font-size:12px;text-align:center;margin:8px auto 0;max-width:460px">The glow marks the El Niño warm zone in the Pacific and heatwave places named in this story. An illustration, not a live temperature map.</p>
+   <div class="gbtn tabs" id="gTabs"><button type="button" data-v="pac" aria-pressed="true">The Pacific</button><button type="button" data-v="hw" aria-pressed="false">Heatwaves</button><button type="button" data-v="gha" aria-pressed="false">Ghana</button></div><p class="mute" id="gCap" style="font-size:12px;text-align:center;margin:8px auto 0;max-width:460px">The glow marks the El Niño warm zone in the Pacific and heatwave places named in this story. An illustration, not a live temperature map.</p>
   </div>
  </div>
- <div class="grid g3" style="margin-top:26px">
+ <div class="lvx" id="lvx" hidden><div class="hd"><h3><span class="dot"></span>Ghana right now</h3><span class="st" id="lvSt">Loading live weather…</span></div>
+<div class="row" id="lvRow"></div>
+<p class="src">Live readings and 7-day forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), a weather-model service. For official warnings, follow GMet.</p></div>
+<div class="grid g3" style="margin-top:26px">
   <div class="card"><div class="mute" style="font-size:13px">Ghana's yearly temperature vs 1991–2020, 1981–2025</div><div class="stripes" id="stripes"></div><div style="display:flex;justify-content:space-between;font-size:12px" class="mute"><span>1981</span><span>2025</span></div></div>
   <div class="card kpi"><b>+0.84°C</b><span>Average extra Feb–Apr heat, above trend, after the five strong El Niños since 1983</span></div>
   <div class="card"><div class="mute" style="font-size:13px">Hottest year in Ghana's record</div><b style="font:800 34px Archivo,sans-serif">1998</b><div class="mute" style="font-size:13px">the last super El Niño year, +0.80°C. 2024 is second.</div><div class="rank" id="rank" style="margin-top:8px"></div></div>
@@ -1000,21 +1016,27 @@ function draw(){proj.rotate(rot);ctx.clearRect(0,0,size,size);gt+=reduce?0:.016;
  ctx.beginPath();path(grat);ctx.strokeStyle='rgba(140,180,255,.13)';ctx.lineWidth=.6;ctx.stroke();
  ctx.beginPath();path(land);ctx.fillStyle='#1c2430';ctx.fill();ctx.strokeStyle='rgba(120,220,140,.55)';ctx.lineWidth=.6;ctx.stroke();
  ctx.save();ctx.beginPath();path({type:'Sphere'});ctx.clip();ctx.globalCompositeOperation='lighter';
+ if(window.LIVEGRID){const G=window.LIVEGRID;for(let i=0;i<G.length;i++){const q=G[i];if(q[2]<24||!vis([q[0],q[1]],1.5))continue;const k=Math.min(1,(q[2]-24)/20),fl=.9+.1*Math.sin(gt*2+i);
+   blob([q[0],q[1]],size*.075,[[0,`rgba(${k>.55?255:230},${Math.round(150-110*k)},${Math.round(30*(1-k))},${(.10+.30*k)*fl})`],[1,'rgba(255,60,0,0)']]);
+   if(k>.6)blob([q[0],q[1]],size*.03,[[0,`rgba(255,235,150,${.5*(k-.6)/.4})`],[1,'rgba(255,200,60,0)']]);}}
+ if(!window.LIVEGRID){
  // El Nino warm tongue: wavy band along the equatorial Pacific, strongest in the Nino 3.4 box
  for(let lon=-82;lon>=-205;lon-=4){const k=Math.exp(-Math.pow((lon+145)/42,2));const lat=3.2*Math.sin(lon*.09+gt*1.6)*(.4+.6*k)+1.5*Math.sin(lon*.21-gt);const p=[lon,lat];if(!vis(p,1.52))continue;
   const fl=.75+.25*Math.sin(lon*.3-gt*3);const r=size*(.035+.075*k)*fl;
   blob(p,r*1.9,[[0,`rgba(200,40,60,${.06+.12*k})`],[1,'rgba(90,20,120,0)']]);
   blob(p,r*1.15,[[0,`rgba(255,100,0,${.12+.24*k})`],[1,'rgba(255,80,0,0)']]);
   if(k>.25)blob(p,r*.55,[[0,`rgba(255,210,60,${.3*k*fl})`],[1,'rgba(255,200,60,0)']]);}
+ }
  // heatwave places named in this story
- HOT.forEach((h,i)=>{const p=[h[0],h[1]];if(!vis(p,1.5))return;const pu=.7+.3*Math.sin(gt*2.4+i*1.3);
+ if(!window.LIVEGRID)HOT.forEach((h,i)=>{const p=[h[0],h[1]];if(!vis(p,1.5))return;const pu=.7+.3*Math.sin(gt*2.4+i*1.3);
   blob(p,size*.085*pu,[[0,'rgba(190,40,110,.30)'],[1,'rgba(120,20,120,0)']]);blob(p,size*.05*pu,[[0,'rgba(255,120,20,.55)'],[1,'rgba(255,80,0,0)']]);blob(p,size*.02,[[0,'rgba(255,240,170,.9)'],[1,'rgba(255,200,60,0)']]);});
  // Ghana
  if(vis([-1.2,7.9],1.5)){const pu=.7+.3*Math.sin(gt*2.4);blob([-1.2,7.9],size*.11*pu,[[0,'rgba(255,90,20,.5)'],[1,'rgba(255,60,0,0)']]);}
  ctx.restore();
  ctx.beginPath();path(gha);ctx.fillStyle='#ff6a2b';ctx.fill();ctx.strokeStyle='#ffd166';ctx.lineWidth=1;ctx.stroke();
  if(vis([-145,0],1.3)){ctx.beginPath();path(nino);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.setLineDash([4,3]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);const c=proj([-145,0]);label(c[0],c[1]-size*.105,'El Niño zone +2.73°C');}
- HOT.forEach(h=>{const p=[h[0],h[1]];if(!vis(p,1.15))return;const c=proj(p);label(c[0],c[1]-size*.045,h[2],1);});
+ if(!window.LIVEGRID)HOT.forEach(h=>{const p=[h[0],h[1]];if(!vis(p,1.15))return;const c=proj(p);label(c[0],c[1]-size*.045,h[2],1);});
+ if(window.LIVEGRID&&window.LIVEHOT){const h=window.LIVEHOT;if(vis([h[0],h[1]],1.2)){const c=proj([h[0],h[1]]);label(c[0],c[1]-size*.05,'Hottest now: '+Math.round(h[2])+'°C',1);}}
  if(vis([-1.2,7.9],1.4)){const gp=proj([-1.2,7.9]);ctx.beginPath();ctx.arc(gp[0],gp[1],size*.03*(1+.25*Math.sin(gt*2.4)),0,7);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;ctx.stroke();label(gp[0]+4,gp[1]+size*.06,'Ghana');}
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(255,150,80,.6)';ctx.lineWidth=1.2;ctx.stroke();}
 function label(x,y,t,sm){ctx.font=(sm?'600 11px':'600 13px')+' Inter, sans-serif';const w=ctx.measureText(t).width+14;ctx.fillStyle=sm?'rgba(10,14,30,.7)':'rgba(10,14,30,.9)';ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,24,12);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);}
@@ -1834,8 +1856,41 @@ const r1=x=>(Math.round(x*10)/10).toFixed(1);
 function findCities(q){const c=cities.filter(x=>new RegExp('\\b'+x.toLowerCase()+'\\b').test(q)&&!(x==='Ho'&&/\bho\b/.test(q)===false));if(!c.length&&/\b(north|northern|savannah)\b/.test(q))c.push('Tamale');if(!c.length&&/\b(kumasi|ashanti)\b/.test(q))c.push('Kumasi');return c;}
 function findMonth(q){let m=MON.findIndex(x=>q.includes(x)||q.includes(x.slice(0,3)+' ')||q.endsWith(x.slice(0,3)));if(m<0&&/next month/.test(q))m=0;if(m<0&&/(dry season|harmattan|peak|feb.{0,4}apr|early 2027|2027)/.test(q))m=2;return m;}
 const go=(k,l)=>`<button type="button" class="go" data-go="${k}">${l} →</button>`;
+
+/* ================= LIVE WEATHER (Open-Meteo) ================= */
+const LIVE=(function(){const CT={Accra:[5.60,-0.19],Kumasi:[6.69,-1.62],Takoradi:[4.93,-1.76],Ho:[6.60,0.47],Tamale:[9.40,-0.84],Bolgatanga:[10.79,-0.85]};
+ const WC=c=>c===0?['☀️','Clear']:c<=2?['🌤️','Partly cloudy']:c===3?['☁️','Cloudy']:c<=48?['🌫️','Hazy or foggy']:c<=57?['🌦️','Drizzle']:c<=67?['🌧️','Rain']:c<=82?['🌧️','Showers']:c<=99?['⛈️','Thunderstorm']:['🌡️',''];
+ const get=(k,ttl)=>{try{const o=JSON.parse(localStorage.getItem(k));if(o&&Date.now()-o.t<ttl)return o.d}catch(e){}return null},put=(k,d)=>{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
+ const jf=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+ let data=null;
+ async function ghana(){let d=get('ghl_gh',20*60e3);const names=Object.keys(CT);
+  if(!d){const u='https://api.open-meteo.com/v1/forecast?latitude='+names.map(n=>CT[n][0]).join(',')+'&longitude='+names.map(n=>CT[n][1]).join(',')+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&forecast_days=7&timezone=GMT';
+   let j=await jf(u);if(!Array.isArray(j))j=[j];d={at:Date.now(),c:{}};names.forEach((n,i)=>{const x=j[i];d.c[n]={t:x.current.temperature_2m,f:x.current.apparent_temperature,h:x.current.relative_humidity_2m,w:x.current.weather_code,day:x.daily.time,mx:x.daily.temperature_2m_max,mn:x.daily.temperature_2m_min,pp:x.daily.precipitation_probability_max,dw:x.daily.weather_code}});put('ghl_gh',d);}
+  data=d;const hot=Math.max(...names.map(n=>d.c[n].t));
+  $('lvRow').innerHTML=names.map(n=>{const c=d.c[n],w=WC(c.w);return `<div class="c${c.t===hot?' hot':''}"><div class="n">${n}</div><div class="t">${Math.round(c.t)}°C</div><div class="w">${w[0]} ${w[1]}</div><div class="m">Feels ${Math.round(c.f)}°C · ${Math.round(c.h)}% humid<br>Today ${Math.round(c.mn[0])}–${Math.round(c.mx[0])}°C</div></div>`}).join('');
+  const tm=new Date(d.at);$('lvSt').textContent='Updated '+String(tm.getHours()).padStart(2,'0')+':'+String(tm.getMinutes()).padStart(2,'0')+' · refreshes every 20 min';$('lvx').hidden=false;}
+ async function globe(){let g=get('ghl_grid',60*60e3);
+  if(!g){const pts=[];for(let la=-48;la<=60;la+=12)for(let lo=-180;lo<180;lo+=12)pts.push([lo,la]);g=[];
+   for(let i=0;i<pts.length;i+=90){const ch=pts.slice(i,i+90);let j=await jf('https://api.open-meteo.com/v1/forecast?latitude='+ch.map(p=>p[1]).join(',')+'&longitude='+ch.map(p=>p[0]).join(',')+'&current=temperature_2m');if(!Array.isArray(j))j=[j];ch.forEach((p,k)=>{const v=j[k]&&j[k].current&&j[k].current.temperature_2m;if(typeof v==='number')g.push([p[0],p[1],v])});}
+   if(g.length<50)throw new Error('grid');put('ghl_grid',g);}
+  window.LIVEGRID=g;window.LIVEHOT=g.reduce((a,b)=>b[2]>a[2]?b:a);
+  const c=$('gCap');if(c)c.innerHTML='<b style="color:#d92d20">● Live:</b> the glow shows air temperature right now, from 24°C (faint) to 44°C and above (bright), on a 12° grid. Data: Open-Meteo. The dashed box is the El Niño zone.';}
+ function forecast(city,q){if(!data||!data.c[city])return null;const c=data.c[city],w=WC(c.w),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const tom=/tomorrow/.test(q),week=/week|7 day|seven day|next few days|forecast/.test(q),rain=/rain|umbrella/.test(q);
+  const rows=c.day.map((d,i)=>`<tr><td>${i===0?'Today':i===1?'Tomorrow':DN[new Date(d+'T12:00:00Z').getUTCDay()]}</td><td>${WC(c.dw[i])[0]}</td><td><b>${Math.round(c.mx[i])}°C</b> / ${Math.round(c.mn[i])}°C</td><td>${c.pp[i]==null?'–':c.pp[i]+'% rain'}</td></tr>`).join('');
+  const tbl=`<table style="width:100%;margin-top:8px;font-size:14px;border-collapse:collapse">${rows}</table>`;
+  const srcl='<span class="src2">Live forecast: Open-Meteo weather model. For official warnings, follow GMet.</span>';
+  if(week)return `Here is the next 7 days for <b>${city}</b>:${tbl}${srcl}`;
+  if(tom)return `Tomorrow in <b>${city}</b>: ${WC(c.dw[1])[0]} ${WC(c.dw[1])[1].toLowerCase()}, a high of <b class="n">${Math.round(c.mx[1])}°C</b> and a low of ${Math.round(c.mn[1])}°C`+(c.pp[1]!=null?`, with a ${c.pp[1]}% chance of rain.`:'.')+srcl;
+  if(rain)return `Chance of rain in <b>${city}</b>: <b class="n">${c.pp[0]==null?'–':c.pp[0]+'%'}</b> today and ${c.pp[1]==null?'–':c.pp[1]+'%'} tomorrow.${tbl}${srcl}`;
+  return `Right now in <b>${city}</b> it is <b class="n">${Math.round(c.t)}°C</b> (${w[0]} ${w[1].toLowerCase()}), feels like ${Math.round(c.f)}°C, with ${Math.round(c.h)}% humidity. Today's range is ${Math.round(c.mn[0])}–${Math.round(c.mx[0])}°C.`+srcl;}
+ function start(){ghana().catch(()=>{});globe().catch(()=>{});setInterval(()=>ghana().catch(()=>{}),20*60e3);}
+ return{start,forecast,ready:()=>!!data};})();
+window.LIVE=LIVE;LIVE.start();
+
 function answer(raw){const q=' '+raw.toLowerCase().replace(/[?!.,]/g,' ')+' ';let cs=findCities(q);const c=cs[0]||'Accra',m=findMonth(q),has=w=>w.some(x=>q.includes(x));
  if(cs.length>=2){const rows=cs.slice(0,4).map(x=>{const t=D.trend[x];return`<tr><td>${x}</td><td>${f2(t.tmin_per_dec)}°C</td><td>${Math.round(t.warm_nights_1625)}</td><td>${Math.round(t.d35_1625)}</td></tr>`}).join('');return`Here is how they compare (2016–25 averages):<table style="width:100%;margin-top:8px;font-size:14px;border-collapse:collapse"><tr style="text-align:left"><th>City</th><th>Night warming /decade</th><th>Warm nights/yr</th><th>35°C days/yr</th></tr>${rows}</table>${go('impact:nights','See the city dashboards')}<span class="src2">NASA POWER, 1984–2025.</span>`;}
+ if(has(['today','tomorrow','this week','right now','rain tomorrow','tonight','now ','next few days','7 day','forecast','umbrella'])&&LIVE.ready()&&m<0){const lf=LIVE.forecast(c,q);if(lf)return lf;}
  if(has(['today','tomorrow','this week','right now','rain tomorrow'])) {const b=D.clim[c].base[11];return`I don't do day-by-day forecasts; for today and tomorrow, check <b>GMet</b>. What I can tell you: a normal December day in ${c} reaches about <b class="n">${r1(b[1])}°C</b>, with nights around ${r1(b[2])}°C (1991–2020).`;}
  if(has(['weather','hot','temperature','rain','harmattan','dust','temp ','how warm','heat ','forecast','degrees','°'])&&!has(['solar','sun ','power','electric'])){const mm=m<0?2:m,b=D.clim[c].base[mm],e=D.enso[c],peak=mm>=1&&mm<=3;
   return`In <b>${MS[mm]}</b>, ${c} normally reaches about <b class="n">${r1(b[1])}°C</b> in the day and ${r1(b[2])}°C at night (1991–2020 average).`+(peak?` With this El Niño, Feb–Apr 2027 could run about <b>+${e.lift25.toFixed(1)} to +${e.lift30.toFixed(1)}°C</b> above the warming trend, if it behaves like past strong El Niños. That's a scenario, not a forecast. GMet expects heat stress to peak Feb–Apr, especially in the north.`:` El Niño's biggest effect is on February–April; ask me about those months for the 2027 outlook.`)+go('impact:outlook','Open the month-by-month map')+`<span class="src2">NASA POWER; NOAA; GMet.</span>`;}
@@ -1860,8 +1915,8 @@ function answer(raw){const q=' '+raw.toLowerCase().replace(/[?!.,]/g,' ')+' ';le
  return`I can answer questions about heat in Accra, Kumasi, Takoradi, Ho, Tamale and Bolgatanga, El Niño, power and ACs, solar, forests, galamsey, plastic, farming, what other countries learned, and how to prepare. Try one of the suggestions.`;}
 function addMsg(h,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=h;$('askLog').appendChild(d);$('askLog').scrollTop=1e6;return d;}
 function ask(q){if(!q.trim())return;addMsg(q.replace(/</g,'&lt;'),'u');const t=addMsg('<span class="typing"><i></i><i></i><i></i></span>','b');setTimeout(()=>{t.innerHTML=answer(q);$('askLog').scrollTop=1e6;},RM?0:650);}
-function botHello(){addMsg('Hi! I\u2019m the Heat Lab assistant. Ask me about heat, El Niño, power, solar or what to do, for any of six cities.','b');}
-const SUG=['How hot will Tamale be in March?','What does El Niño mean for Ghana?','Compare Accra and Bolgatanga','Are Ghanaians buying more ACs?','Are people switching to EVs?','Why can\'t hydro keep up?','Where should I invest in 2027?','What did other countries learn?'];
+function botHello(){addMsg('Hi! I\u2019m the Heat Lab assistant. Ask me about today\u2019s weather, heat, El Niño, power, solar or what to do, for any of six cities.','b');}
+const SUG=['What is the weather in Accra this week?','How hot will Tamale be in March?','What does El Niño mean for Ghana?','Compare Accra and Bolgatanga','Are Ghanaians buying more ACs?','Are people switching to EVs?','Why can\'t hydro keep up?','Where should I invest in 2027?','What did other countries learn?'];
 $('askSug').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
 $('askSug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent);});
 $('askF').addEventListener('submit',e=>{e.preventDefault();ask($('askI').value);$('askI').value='';});
