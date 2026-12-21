@@ -396,7 +396,7 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
   </div>
   <div>
    <div class="globe"><canvas id="globe" aria-label="Spinning dark globe. A glowing band marks the El Niño warm zone in the Pacific; glowing points mark heatwave places named in this story; Ghana is highlighted in West Africa."></canvas></div>
-   <div class="gbtn tabs" id="gTabs"><button type="button" data-v="pac" aria-pressed="true">The Pacific</button><button type="button" data-v="hw" aria-pressed="false">Heatwaves</button><button type="button" data-v="gha" aria-pressed="false">Ghana</button></div><p class="mute" id="gCap" style="font-size:12px;text-align:center;margin:8px auto 0;max-width:460px">The glow marks the El Niño warm zone in the Pacific and heatwave places named in this story. An illustration, not a live temperature map.</p>
+   <div class="gbtn tabs" id="gTabs"><button type="button" data-v="pac" aria-pressed="true">The Pacific</button><button type="button" data-v="hw" aria-pressed="false">Heatwaves</button><button type="button" data-v="gha" aria-pressed="false">Ghana</button></div><p class="mute" id="gCap" style="font-size:12px;text-align:center;margin:8px auto 0;max-width:460px">The glow marks the El Niño warm zone in the Pacific and past heatwaves named in this story. The globe tours them; drag to explore.</p>
   </div>
  </div>
  <div class="lvx" id="lvx" hidden><div class="hd"><h3><span class="dot"></span>Ghana right now</h3><span class="st" id="lvSt">Loading live weather…</span></div>
@@ -1004,7 +1004,7 @@ const nino={type:'Feature',geometry:{type:'Polygon',coordinates:[[[-170,-5],[-12
 const proj=d3.geoOrthographic().clipAngle(90),path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
 let rot=[150,-5],target=null,drag=null,auto=true,size=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function resize(){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;size=r.width;cv.width=r.width*dpr;cv.height=r.width*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);proj.translate([size/2,size/2]).scale(size/2-8);}
-const HOT=[[-87.6,41.9,'Chicago'],[10,47,'Europe'],[-1.5,52.5,'UK'],[78,25,'India'],[68,28,'Pakistan'],[-112,34,'US Southwest']];
+const HOT=[[-87.6,41.9,'Chicago 1995'],[10,47,'Europe 2003'],[-1.5,52.5,'UK 2022'],[78,25,'India 2022'],[68,28,'Pakistan 2022'],[-112,33.4,'Phoenix 2023']];
 let gt=0;
 function vis(p,lim){return d3.geoDistance(p,[-rot[0],-rot[1]])<(lim||1.5);}
 function blob(p,r,stops){const c=proj(p);const rg=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],r);stops.forEach(s=>rg.addColorStop(s[0],s[1]));ctx.fillStyle=rg;ctx.beginPath();ctx.arc(c[0],c[1],r,0,7);ctx.fill();}
@@ -1016,10 +1016,10 @@ function draw(){proj.rotate(rot);ctx.clearRect(0,0,size,size);gt+=reduce?0:.016;
  ctx.beginPath();path(grat);ctx.strokeStyle='rgba(140,180,255,.13)';ctx.lineWidth=.6;ctx.stroke();
  ctx.beginPath();path(land);ctx.fillStyle='#1c2430';ctx.fill();ctx.strokeStyle='rgba(120,220,140,.55)';ctx.lineWidth=.6;ctx.stroke();
  ctx.save();ctx.beginPath();path({type:'Sphere'});ctx.clip();ctx.globalCompositeOperation='lighter';
- if(window.LIVEGRID){const G=window.LIVEGRID;for(let i=0;i<G.length;i++){const q=G[i];if(q[2]<24||!vis([q[0],q[1]],1.5))continue;const k=Math.min(1,(q[2]-24)/20),fl=.9+.1*Math.sin(gt*2+i);
-   blob([q[0],q[1]],size*.075,[[0,`rgba(${k>.55?255:230},${Math.round(150-110*k)},${Math.round(30*(1-k))},${(.10+.30*k)*fl})`],[1,'rgba(255,60,0,0)']]);
+ if(window.LIVEGRID){const G=window.LIVEGRID;for(let i=0;i<G.length;i++){const q=G[i];if(q[2]<20||!vis([q[0],q[1]],1.5))continue;const k=Math.min(1,(q[2]-20)/22),fl=.9+.1*Math.sin(gt*2+i);
+   blob([q[0],q[1]],size*.085,[[0,`rgba(${k>.55?255:230},${Math.round(150-110*k)},${Math.round(30*(1-k))},${(.16+.40*k)*fl})`],[1,'rgba(255,60,0,0)']]);
    if(k>.6)blob([q[0],q[1]],size*.03,[[0,`rgba(255,235,150,${.5*(k-.6)/.4})`],[1,'rgba(255,200,60,0)']]);}}
- if(!window.LIVEGRID){
+ {
  // El Nino warm tongue: wavy band along the equatorial Pacific, strongest in the Nino 3.4 box
  for(let lon=-82;lon>=-205;lon-=4){const k=Math.exp(-Math.pow((lon+145)/42,2));const lat=3.2*Math.sin(lon*.09+gt*1.6)*(.4+.6*k)+1.5*Math.sin(lon*.21-gt);const p=[lon,lat];if(!vis(p,1.52))continue;
   const fl=.75+.25*Math.sin(lon*.3-gt*3);const r=size*(.035+.075*k)*fl;
@@ -1028,19 +1028,22 @@ function draw(){proj.rotate(rot);ctx.clearRect(0,0,size,size);gt+=reduce?0:.016;
   if(k>.25)blob(p,r*.55,[[0,`rgba(255,210,60,${.3*k*fl})`],[1,'rgba(255,200,60,0)']]);}
  }
  // heatwave places named in this story
- if(!window.LIVEGRID)HOT.forEach((h,i)=>{const p=[h[0],h[1]];if(!vis(p,1.5))return;const pu=.7+.3*Math.sin(gt*2.4+i*1.3);
+ HOT.forEach((h,i)=>{const p=[h[0],h[1]];if(!vis(p,1.5))return;const pu=.7+.3*Math.sin(gt*2.4+i*1.3);
   blob(p,size*.085*pu,[[0,'rgba(190,40,110,.30)'],[1,'rgba(120,20,120,0)']]);blob(p,size*.05*pu,[[0,'rgba(255,120,20,.55)'],[1,'rgba(255,80,0,0)']]);blob(p,size*.02,[[0,'rgba(255,240,170,.9)'],[1,'rgba(255,200,60,0)']]);});
  // Ghana
  if(vis([-1.2,7.9],1.5)){const pu=.7+.3*Math.sin(gt*2.4);blob([-1.2,7.9],size*.11*pu,[[0,'rgba(255,90,20,.5)'],[1,'rgba(255,60,0,0)']]);}
  ctx.restore();
  ctx.beginPath();path(gha);ctx.fillStyle='#ff6a2b';ctx.fill();ctx.strokeStyle='#ffd166';ctx.lineWidth=1;ctx.stroke();
  if(vis([-145,0],1.3)){ctx.beginPath();path(nino);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.setLineDash([4,3]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);const c=proj([-145,0]);label(c[0],c[1]-size*.105,'El Niño zone +2.73°C');}
- if(!window.LIVEGRID)HOT.forEach(h=>{const p=[h[0],h[1]];if(!vis(p,1.15))return;const c=proj(p);label(c[0],c[1]-size*.045,h[2],1);});
+ HOT.forEach(h=>{const p=[h[0],h[1]];if(!vis(p,1.15))return;const c=proj(p);label(c[0],c[1]-size*.045,h[2],1);});
  if(window.LIVEGRID&&window.LIVEHOT){const h=window.LIVEHOT;if(vis([h[0],h[1]],1.2)){const c=proj([h[0],h[1]]);label(c[0],c[1]-size*.05,'Hottest now: '+Math.round(h[2])+'°C',1);}}
  if(vis([-1.2,7.9],1.4)){const gp=proj([-1.2,7.9]);ctx.beginPath();ctx.arc(gp[0],gp[1],size*.03*(1+.25*Math.sin(gt*2.4)),0,7);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;ctx.stroke();label(gp[0]+4,gp[1]+size*.06,'Ghana');}
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(255,150,80,.6)';ctx.lineWidth=1.2;ctx.stroke();}
 function label(x,y,t,sm){ctx.font=(sm?'600 11px':'600 13px')+' Inter, sans-serif';const w=ctx.measureText(t).width+14;ctx.fillStyle=sm?'rgba(10,14,30,.7)':'rgba(10,14,30,.9)';ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,24,12);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y);}
-function tick(){if(target){rot=[rot[0]+(target[0]-rot[0])*.08,rot[1]+(target[1]-rot[1])*.08];if(Math.abs(target[0]-rot[0])<.2){rot=target;target=null;}}else if(auto&&!drag&&!reduce){rot=[rot[0]+.12,rot[1]];}draw();requestAnimationFrame(tick);}
+const TOUR=[[145,0],[100,-36],[-4,-46],[-72,-26],[1.2,-8]];let ti=0,tLast=performance.now();
+function tick(){const now=performance.now();if(target){const sp=auto?.035:.08;rot=[rot[0]+(target[0]-rot[0])*sp,rot[1]+(target[1]-rot[1])*sp];if(Math.abs(target[0]-rot[0])<.25){rot=target;target=null;tLast=now;}}
+ else if(auto&&!drag&&!reduce){rot=[rot[0]+.03,rot[1]];if(now-tLast>4200){ti=(ti+1)%TOUR.length;const s=TOUR[ti];const d=((s[0]-rot[0])%360+540)%360-180;target=[rot[0]+d,s[1]];}}
+ draw();requestAnimationFrame(tick);}
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rot[0],rot[1]];auto=false;cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{if(!drag)return;rot=[drag[2]+(e.clientX-drag[0])*.35,Math.max(-60,Math.min(60,drag[3]-(e.clientY-drag[1])*.35))];});
 cv.addEventListener('pointerup',()=>drag=null);
@@ -1874,7 +1877,7 @@ const LIVE=(function(){const CT={Accra:[5.60,-0.19],Kumasi:[6.69,-1.62],Takoradi
    for(let i=0;i<pts.length;i+=90){const ch=pts.slice(i,i+90);let j=await jf('https://api.open-meteo.com/v1/forecast?latitude='+ch.map(p=>p[1]).join(',')+'&longitude='+ch.map(p=>p[0]).join(',')+'&current=temperature_2m');if(!Array.isArray(j))j=[j];ch.forEach((p,k)=>{const v=j[k]&&j[k].current&&j[k].current.temperature_2m;if(typeof v==='number')g.push([p[0],p[1],v])});}
    if(g.length<50)throw new Error('grid');put('ghl_grid',g);}
   window.LIVEGRID=g;window.LIVEHOT=g.reduce((a,b)=>b[2]>a[2]?b:a);
-  const c=$('gCap');if(c)c.innerHTML='<b style="color:#d92d20">● Live:</b> the glow shows air temperature right now, from 24°C (faint) to 44°C and above (bright), on a 12° grid. Data: Open-Meteo. The dashed box is the El Niño zone.';}
+  const c=$('gCap');if(c)c.innerHTML='<b style="color:#d92d20">● Live:</b> the orange glow is air temperature right now, from 20°C (faint) to 42°C and above (bright). Data: Open-Meteo. The band is the El Niño warm zone; the bright points mark past heatwaves in this story. The globe tours them; drag to explore.';}
  function forecast(city,q){if(!data||!data.c[city])return null;const c=data.c[city],w=WC(c.w),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const tom=/tomorrow/.test(q),week=/week|7 day|seven day|next few days|forecast/.test(q),rain=/rain|umbrella/.test(q);
   const rows=c.day.map((d,i)=>`<tr><td>${i===0?'Today':i===1?'Tomorrow':DN[new Date(d+'T12:00:00Z').getUTCDay()]}</td><td>${WC(c.dw[i])[0]}</td><td><b>${Math.round(c.mx[i])}°C</b> / ${Math.round(c.mn[i])}°C</td><td>${c.pp[i]==null?'–':c.pp[i]+'% rain'}</td></tr>`).join('');
