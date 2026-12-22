@@ -381,6 +381,14 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
 .lvx .c.hot{background:linear-gradient(160deg,rgba(255,106,43,.4),rgba(255,106,43,.12));border-color:rgba(255,160,100,.6)}
 .lvx .src{color:#8fb0de;margin:10px 0 0;font-size:12px}.lvx .src a{color:#cfe0fb}
 </style>
+<style>
+.plx{border-radius:26px;padding:clamp(14px,2.4vw,24px);background:#05070c;color:#e8edf5;border:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+.plx h3{color:#fff;margin:4px 0;font:800 clamp(22px,3vw,30px) Archivo,sans-serif}.plx>p{color:#aab4c4;margin:0 0 6px;max-width:660px}
+.plx canvas{display:block;width:100%;height:min(86vh,720px);touch-action:pan-y}
+.plx .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
+.plx .lg div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:14px}
+.plx .lg i{width:14px;height:14px;border-radius:4px}.plx .lg b{font:800 16px Archivo,sans-serif;color:#fff}
+</style>
 <header class="top"><div class="wrap"><strong>Ghana <i>Heat</i> Lab</strong><nav class="tabbar" role="tablist" aria-label="Sections"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-t="overview">Overview</button><button type="button" role="tab" id="t-world" aria-controls="p-world" aria-selected="false" data-t="world">1 · The world</button><button type="button" role="tab" id="t-ghana" aria-controls="p-ghana" aria-selected="false" data-t="ghana">2 · Ghana's story</button><button type="button" role="tab" id="t-impact" aria-controls="p-impact" aria-selected="false" data-t="impact">3 · The impact</button><button type="button" role="tab" id="t-adapt" aria-controls="p-adapt" aria-selected="false" data-t="adapt">4 · Adapting</button><button type="button" role="tab" id="t-policy" aria-controls="p-policy" aria-selected="false" data-t="policy">5 · Policy & investment</button><button type="button" role="tab" id="t-end" aria-controls="p-end" aria-selected="false" data-t="end">The bottom line</button><button type="button" role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" data-t="ask">✨ Ask the Lab</button></nav></div></header>
 
 <section id="p-overview" data-p="overview" role="tabpanel" style="padding:0"><div class="wrap poster">
@@ -518,7 +526,11 @@ dialog#srcDlg{max-width:min(820px,94vw);border:0;border-radius:20px;padding:26px
 </div><div class="grid g2"> <div class="card"><h3>Galamsey</h3><p>Illegal mining had degraded <b>8,924 hectares</b> of forest reserves by the end of 2024, up about 70% in three years (Forestry Commission). Its climate link is the forest it clears; its local harm is mercury, silt and lost farmland. Small-scale gold also earned about <b>US$10.8 billion</b> in 2025 (GoldBod), which is why it is hard to stop.</p></div>
  <div class="card"><h3>It is poisoning our water</h3><p>By 2017, more than <b>60%</b> of Ghana's water bodies were polluted by mercury and other metals (Water Resources Commission). The <b>Kyebi</b> treatment plant has been shut for over a year: muddy water from the Birim reached <b>63 million</b> turbidity units against a design limit of 200. Tarkwa's <b>Bonsa</b> plant, which made 75% of the town's water, shut in January 2025.</p></div></div>
 <div class="grid g3" style="margin-top:16px"><div class="card kpi"><b>8,924 ha</b><span>Forest reserves degraded by galamsey, end-2024</span></div><div class="card kpi"><b>300,000×</b><span>Kyebi river mud vs what the plant was built to treat</span></div><div class="card kpi"><b>2030</b><span>Year Ghana Water warned the country could need to import water</span></div></div></div>
-<div class="sub" data-s="plastic" data-d="pla"><div class="gd pla"><span class="live" style="color:#7fd3ff">Follow the bag</span><h3>Where Ghana's plastic ends up</h3><p class="s">Out of every 100 plastic items thrown away: green ♻️ recycled, grey 🗑️ collected but dumped or burned, brown 🛍️ never collected, in drains, rivers and the sea.</p>
+<div class="sub" data-s="plastic" data-d="pla"><div class="plx" id="plx"><span class="live" style="color:#7fd3ff">What is in the bin</span><h3>Sachet water bags are a third of our plastic waste</h3><p>Each layer is one type of plastic, sized by its share of the plastic sorted from household waste in Sunyani over one month.</p>
+<canvas id="plC" role="img" aria-label="Stack of seven layers of floating particles. The thickest is sachet water bags at 34.6 percent, then thin bags and film 17.3, tubs cups and sacks 14.6, drink bottles 12.9, foam and takeaway packs 11.2, other plastics 5.1, and jerrycans and hard containers 5.0."></canvas>
+<div class="lg" id="plLg"></div>
+<p class="src" style="color:#7f8ba0;margin-bottom:0">One municipality, not a national figure. Source: Amaniampong, KNUST (2015), plastic sorted from municipal solid waste in Sunyani. PVC was 0.01% and is not drawn; shares are as reported and add up to slightly over 100%.</p></div>
+<div class="gd pla"><span class="live" style="color:#7fd3ff">Follow the bag</span><h3>Where Ghana's plastic ends up</h3><p class="s">Out of every 100 plastic items thrown away: green ♻️ recycled, grey 🗑️ collected but dumped or burned, brown 🛍️ never collected, in drains, rivers and the sea.</p>
 <div class="bags" id="bags" role="img" aria-label="100 plastic items: 9 recycled, 41 collected but dumped or burned, 50 never collected"></div>
 <div class="gd-k"><div><b style="color:#7fd3ff">1.1–1.3 Mt</b><span>Plastic waste a year</span></div><div><b style="color:#57cc99">9%</b><span>Recycled</span></div><div><b style="color:#ffb37a">~50%</b><span>Never collected: blocks drains, worsens floods</span></div><div><b style="color:#ffd166">+32%</b><span>Polyethylene imports to make bags, 2019–2024</span></div></div>
 <p class="src" style="margin-bottom:0">Split of the collected share is approximate. Sources: Ghana plastics data via GhanaWeb; UN Comtrade.</p></div><div class="grid g2"> <div class="card"><h3>Plastic "rubbers"</h3><p>Ghana produces <b>1.1–1.3 million tonnes</b> of plastic waste a year; only about 9% is recycled and about half is never collected, clogging drains and worsening floods. Few bags are imported ready-made: most are made here from imported polyethylene granules, up <b>32%</b> from 2019 to 2024 (UN Comtrade).</p></div>
@@ -1836,7 +1848,34 @@ const CYC=(function(){let i=-1,fix=false,play=true,tm=null,built=false;
   labels();show(0);run();}
  return{start,show:(k)=>{play=false;run();show(k)},fix:(v)=>{fix=v;labels();show(0)}};})();window.CYC=CYC;
 
-const SUBD={cyc:()=>CYC.start(),htw:()=>HTW.start(),g3:()=>G3.start(),rv:()=>RVp.start(),hg:()=>HGp.start(),sx:()=>SXp.start(),fe:()=>FEp.start(),gal:()=>GS.gal(),pla:()=>GS.pla(),gforest:()=>GS.forest(),adCool:()=>AD.cool(),adSolar:()=>AD.solar(),adEv:()=>AD.ev(),ol:()=>OL.start(),pj:()=>PJ.start(),cc:()=>CC.start(),twin:()=>TW.start(),cities:drawCity,elnino:drawEnso,history:drawOni,power:drawPower,ghana:()=>{drawGhana();GS.forest();},solar:drawSun,adapt:drawSun,usac:drawUs,mix:drawMix};
+
+/* ================= PLASTIC LAYERS ================= */
+const PLX=(function(){const L=[['Sachet water bags',34.61,'#8fd3ff'],['Thin bags and film (LDPE)',17.26,'#4f7dff'],['Tubs, cups and woven sacks (PP)',14.59,'#ffe14d'],['Drink bottles (PET)',12.94,'#ff7a59'],['Foam and takeaway packs (PS)',11.24,'#e94f64'],['Other plastics',5.14,'#7be08a'],['Jerrycans and hard containers (HDPE)',4.95,'#c08bff']];
+ let built=false,run=false,pts=[],t0=0,ang=.6;const cv=$('plC'),g=cv.getContext('2d');let W=0,H=0;
+ function size(){const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);if(!r.width)return false;if(r.width!==W||r.height!==H){W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;g.setTransform(dp,0,0,dp,0,0);}return true;}
+ function build(){built=true;$('plLg').innerHTML=L.map(l=>`<div><i style="background:${l[2]}"></i><span>${l[0]}</span><b>${l[1].toFixed(1)}%</b></div>`).join('');
+  const N=innerWidth<700?5200:11000;let z=0;const gap=.035,tot=L.reduce((s,l)=>s+l[1],0);
+  L.forEach((l,i)=>{const th=l[1]/tot*(1-gap*(L.length-1));l.z0=z;l.z1=z+th;const n=Math.round(N*l[1]/tot);for(let k=0;k<n;k++)pts.push({x:Math.random()*2-1,y:Math.random()*2-1,z:z+Math.random()*th,i,s:1+Math.random()*1.6,ph:Math.random()*6.28,d:Math.random()});z+=th+gap;});}
+ function draw(now){g.clearRect(0,0,W,H);const tt=(now-t0)/1000,wide=W>720,cx=wide?W*.5:W*.5,a=Math.min(W*(wide?.2:.33),H*.26),top=H*.2,zh=H*.6,ca=Math.cos(ang),sa=Math.sin(ang);
+  const P=(x,y,z)=>{const rx=x*ca-y*sa,ry=x*sa+y*ca;return[cx+rx*a,top+z*zh+ry*a*.42,ry];};
+  g.globalCompositeOperation='lighter';
+  for(const p of pts){const fall=Math.min(1,Math.max(0,(tt-p.d*1.6-p.i*.28)/1.1)),e=1-Math.pow(1-fall,3);if(e<=0)continue;const q=P(p.x,p.y,p.z+Math.sin(tt*.8+p.ph)*.004);const y=q[1]-(1-e)*H*.5;const dep=.55+.45*(q[2]+1.5)/3;
+   g.globalAlpha=e*dep*.9;g.fillStyle=L[p.i][2];g.fillRect(q[0],y,p.s*dep*1.9,p.s*dep*1.9);}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  L.forEach((l,i)=>{const zm=(l.z0+l.z1)/2,sh=Math.min(1,Math.max(0,(tt-i*.28-1.2)/.6));if(sh<=0)return;g.globalAlpha=sh;
+   // outline of the layer's lower face
+   const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(v=>P(v[0],v[1],l.z1));g.beginPath();c.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1;g.stroke();
+   const y=top+zm*zh+ (wide?0:0);
+   if(wide){const lx=cx-a*1.55,rx=cx+a*1.55;g.strokeStyle='rgba(255,255,255,.3)';g.beginPath();g.moveTo(lx-6,y);g.lineTo(lx-46,y);g.stroke();g.beginPath();g.moveTo(rx+6,y);g.lineTo(rx+34,y);g.stroke();
+    g.font='italic 600 14px Inter, sans-serif';g.fillStyle='#dfe6f2';g.textAlign='right';g.textBaseline='middle';g.fillText(l[0],lx-54,y);
+    g.fillStyle=l[2];g.fillRect(rx+42,y-9,6,18);g.font='800 18px Archivo, sans-serif';g.fillStyle='#fff';g.textAlign='left';g.fillText(l[1].toFixed(1)+' %',rx+58,y);}
+   else{g.font='800 15px Archivo, sans-serif';g.fillStyle='#fff';g.textAlign='right';g.textBaseline='middle';g.fillText(l[1].toFixed(1)+'%',W-6,y);g.fillStyle=l[2];g.fillRect(W-62,y-8,5,16);}
+   g.globalAlpha=1;});}
+ function loop(now){if(!run)return;if(!cv.offsetParent){run=false;return;}if(size()){if(!RM)ang+=.0016;draw(now);}requestAnimationFrame(loop);}
+ function start(){if(!built)build();t0=performance.now()-(RM?9000:0);if(!run){run=true;requestAnimationFrame(loop);}}
+ return{start};})();
+
+const SUBD={cyc:()=>CYC.start(),htw:()=>HTW.start(),g3:()=>G3.start(),rv:()=>RVp.start(),hg:()=>HGp.start(),sx:()=>SXp.start(),fe:()=>FEp.start(),gal:()=>GS.gal(),pla:()=>{PLX.start();GS.pla()},gforest:()=>GS.forest(),adCool:()=>AD.cool(),adSolar:()=>AD.solar(),adEv:()=>AD.ev(),ol:()=>OL.start(),pj:()=>PJ.start(),cc:()=>CC.start(),twin:()=>TW.start(),cities:drawCity,elnino:drawEnso,history:drawOni,power:drawPower,ghana:()=>{drawGhana();GS.forest();},solar:drawSun,adapt:drawSun,usac:drawUs,mix:drawMix};
 function drawSubs(p){p.querySelectorAll('.sub.on').forEach(x=>{const f=SUBD[x.dataset.d];try{f&&window.Chart&&f();}catch(e){}});}
 document.addEventListener('click',e=>{const b=e.target.closest('.subtabs button');if(!b)return;const bar=b.parentElement,box=bar.parentElement;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));box.querySelectorAll(':scope > .sub').forEach(x=>x.classList.toggle('on',x.dataset.s===b.dataset.s));const on=box.querySelector(':scope > .sub.on');on.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));on.querySelectorAll('#cal').forEach(x=>x.classList.add('in'));const f=SUBD[on.dataset.d];try{f&&f();}catch(err){}});
 function openSub(k,s){const p=document.querySelector(`section[data-p="${k}"]`);const b=p&&p.querySelector(`.subtabs button[data-s="${s}"]`);if(b)b.click();}
